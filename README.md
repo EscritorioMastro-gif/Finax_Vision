@@ -7,6 +7,8 @@ O sistema roda **no próprio computador**: o servidor fica na máquina, os dados
 
 A documentação completa (manual do usuário, instalação, arquitetura, API, banco de dados, regras de negócio, fiscal, segurança e design) está na pasta [`docs`](docs/README.md).
 
+O código está no GitHub: <https://github.com/EscritorioMastro-gif/Finax_Vision>.
+
 ---
 
 ## O que o produto faz
@@ -50,6 +52,7 @@ Na primeira abertura o sistema mostra **dados de demonstração** de um escritó
 | **Python 3** | 3.10 ou mais novo | Integrações: consulta de CNPJ, leitura do certificado digital e XML da NFS-e. Baixe em <https://www.python.org> e marque *"Add python.exe to PATH"* na instalação. |
 | Pacote Python **cryptography** | 42 ou mais novo | Só para importar o certificado A1. |
 | **Google Chrome** ou outro navegador | atual | Para usar o sistema. |
+| **Git** | atual | Opcional: baixar e atualizar o sistema pelo GitHub. Baixe em <https://git-scm.com>. |
 
 Depois de instalar o Python, instale o pacote do certificado:
 
@@ -66,14 +69,27 @@ python --version
 
 > Sem Python o sistema abre e funciona. Só a consulta de CNPJ, a importação do certificado e a geração de notas mostram erro.
 
-### 2. Copiar o projeto
+### 2. Baixar o projeto
 
-Copie a pasta do projeto para a outra máquina, de preferência num **disco local** (por exemplo `C:\Projetos\Finax_Vision`).
+Use **uma** das três formas abaixo e deixe o projeto num **disco local**, por exemplo `C:\Projetos\Finax_Vision`.
 
-- **Não copie a pasta `node_modules`.** Ela é instalada de novo no passo 3 e tem partes específicas de cada computador.
-- **Não rode o sistema de dentro de uma pasta sincronizada** (Google Drive, OneDrive, Dropbox). A instalação de dependências falha nesse tipo de pasta e o banco de dados pode corromper com a sincronização.
+**a) Pelo GitHub, com o Git (recomendado).** É a forma mais fácil de atualizar depois (passo 6). No PowerShell:
 
-Para **levar os dados** (clientes, cobranças, notas etc.), copie também a pasta `dados` com o sistema desligado, contendo:
+```powershell
+git clone https://github.com/EscritorioMastro-gif/Finax_Vision.git C:\Projetos\Finax_Vision
+```
+
+```powershell
+cd C:\Projetos\Finax_Vision
+```
+
+**b) Pelo GitHub, sem o Git.** Na [página do repositório](https://github.com/EscritorioMastro-gif/Finax_Vision), clique em **Code → Download ZIP** e extraia o arquivo. A pasta extraída se chama `Finax_Vision-main`: renomeie para `Finax_Vision` e coloque em `C:\Projetos`.
+
+**c) Copiando de outro computador.** Copie a pasta do projeto **sem a pasta `node_modules`**. Ela é instalada de novo no passo 3 e tem partes específicas de cada computador.
+
+> **Não rode o sistema de dentro de uma pasta sincronizada** (Google Drive, OneDrive, Dropbox). A instalação de dependências falha nesse tipo de pasta e o banco de dados pode corromper com a sincronização.
+
+O GitHub **não tem os dados do escritório**: a pasta `dados` fica fora do repositório de propósito. Para **levar os dados** (clientes, cobranças, notas etc.), copie a pasta `dados` do computador antigo para dentro da pasta do projeto, com o sistema desligado. Ela contém:
 
 - `finaxvision.db`: o banco de dados com todo o conteúdo;
 - `segredo.key`: a chave que abre o certificado digital guardado. Ela só existe depois que um certificado é importado. **Copie os dois juntos**, porque sem a chave o certificado precisa ser importado de novo.
@@ -116,6 +132,29 @@ A raiz do projeto tem o **`Finax Vision.exe`**. Com dois cliques, ele liga o ser
 - Os passos 1 a 3 continuam necessários (Node instalado, `npm ci` e `npm run build`).
 - O servidor ligado pelo `.exe` fica em segundo plano até o computador ser desligado. As mensagens dele ficam em `dados\servidor.log`.
 - Se o Windows avisar que o programa é desconhecido, é porque ele não tem assinatura digital. O código-fonte está em `executavel\FinaxVision.cs`, e o `.exe` pode ser gerado de novo na própria máquina com `executavel\compilar.cmd`, que usa o compilador C# que já vem no Windows.
+
+### 6. Atualizar para uma versão nova
+
+1. [Desligue o sistema](docs/03-instalacao-e-operacao.md#34-desligar-o-servidor) e faça um [backup da pasta `dados`](docs/03-instalacao-e-operacao.md#36-backup-e-restauração).
+2. Dentro da pasta do projeto, baixe a versão nova:
+
+```powershell
+git pull
+```
+
+3. Instale as dependências e compile a interface de novo:
+
+```powershell
+npm ci
+```
+
+```powershell
+npm run build
+```
+
+4. Ligue o sistema e recarregue a página com **Ctrl + F5**.
+
+O `git pull` não mexe na pasta `dados`. Quem baixou pelo ZIP baixa o ZIP novo e substitui os arquivos do projeto, **mantendo a pasta `dados`**.
 
 ---
 

@@ -12,6 +12,7 @@ Como instalar, abrir, desligar, fazer backup, atualizar e resolver problemas.
 | **Python 3** | 3.10 ou mais novo | Recomendado | Consulta de CNPJ, leitura do certificado digital e XML da NFS-e. |
 | Pacote Python **cryptography** | 42 ou mais novo | Só para o certificado | Abrir o arquivo `.pfx`/`.p12`. |
 | Navegador | Chrome, Edge ou Firefox atual | Sim | Usar o sistema. |
+| **Git** | atual | Não | Baixar e atualizar o sistema pelo GitHub (seções 3.2 e 3.7). |
 | Internet | — | Só para a consulta de CNPJ | O resto funciona sem internet, inclusive as fontes da interface. |
 
 Sem Python o sistema abre e funciona. Só a **consulta de CNPJ**, a **importação do certificado** e a **geração de notas** mostram a mensagem *"Python não encontrado"*.
@@ -25,8 +26,10 @@ python -m pip install "cryptography>=42"
 ## 3.2 Instalar numa máquina nova
 
 1. Instale o Node.js 24 e o Python 3 (no instalador do Python, marque **"Add python.exe to PATH"**).
-2. Copie a pasta do projeto para um **disco local**, por exemplo `C:\Projetos\Finax_Vision`.
-   - **Não copie `node_modules`**: ela é recriada no passo 3.
+2. Baixe o projeto para um **disco local**, por exemplo `C:\Projetos\Finax_Vision`, de uma destas formas:
+   - **Com o Git (recomendado):** `git clone https://github.com/EscritorioMastro-gif/Finax_Vision.git C:\Projetos\Finax_Vision`.
+   - **Sem o Git:** na [página do repositório](https://github.com/EscritorioMastro-gif/Finax_Vision), **Code → Download ZIP**. Extraia e renomeie a pasta `Finax_Vision-main` para `Finax_Vision`.
+   - **De outro computador:** copie a pasta do projeto, **sem `node_modules`**, que é recriada no passo 3.
    - **Não use pasta sincronizada** (Google Drive, OneDrive, Dropbox). O `npm` corrompe a instalação nesse tipo de pasta (arquivos com 0 bytes) e a sincronização pode estragar o banco.
 3. No PowerShell, **dentro da pasta do projeto**:
 
@@ -128,7 +131,9 @@ Instale o sistema na máquina nova (seção 3.2) e, **antes de abrir pela primei
 ## 3.7 Atualizar o sistema
 
 1. Desligue o servidor e faça um backup da pasta `dados`.
-2. Substitua os arquivos do projeto pela versão nova, **mantendo a pasta `dados`**.
+2. Baixe a versão nova:
+   - **Instalado com o Git:** rode `git pull` dentro da pasta do projeto. A pasta `dados` não é tocada, porque fica fora do repositório.
+   - **Instalado pelo ZIP ou por cópia:** substitua os arquivos do projeto pelos da versão nova, **mantendo a pasta `dados`**.
 3. Rode:
 
 ```powershell

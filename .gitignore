@@ -1,0 +1,29 @@
+# Dependências e interface compilada (geradas por npm ci e npm run build)
+node_modules/
+client/dist/
+
+# Dados do escritório: banco, chave do cofre e log. NUNCA enviar.
+dados/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.key
+*.log
+
+# Certificados digitais e segredos
+*.pfx
+*.p12
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema e editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
